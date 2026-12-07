@@ -1,4 +1,3 @@
-[![Build Status](https://travis-ci.org/RVohmin/todo.svg?branch=master)](https://travis-ci.org/RVohmin/todo)
 
 # Web-приложение - планировщик дел
 
