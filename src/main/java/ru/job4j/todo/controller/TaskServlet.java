@@ -1,16 +1,17 @@
 package ru.job4j.todo.controller;
 
 import com.google.gson.Gson;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import ru.job4j.todo.persistence.Task;
 import ru.job4j.todo.persistence.User;
 import ru.job4j.todo.service.HibernateStore;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Timestamp;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TaskServlet extends HttpServlet {
-    public final static Logger LOGGER = Logger.getLogger(TaskServlet.class.getName());
+    public final static Logger LOGGER = LoggerFactory.getLogger(TaskServlet.class);
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {

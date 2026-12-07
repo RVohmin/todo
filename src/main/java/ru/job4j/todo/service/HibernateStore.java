@@ -49,7 +49,7 @@ public class HibernateStore implements Store, AutoCloseable {
 
     @Override
     public void saveTask(Task task) {
-        tx(session -> session.save(task));
+        tx(session -> { session.persist(task); return null; });
     }
 
     @Override
@@ -60,7 +60,7 @@ public class HibernateStore implements Store, AutoCloseable {
                     Query query = session.createQuery(
                             "select item.id, item.describe, item.created, " +
                                     "item.done, item.user.name from Task as item");
-                    List list = query.list();
+                    List list = query.getResultList();
                     LOGGER.info("list " + list.size());
                     list.forEach(System.out::println);
                     return list;
@@ -110,7 +110,7 @@ public class HibernateStore implements Store, AutoCloseable {
 
     @Override
     public void saveUser(User user) {
-        tx(session -> session.save(user));
+        tx(session -> { session.persist(user); return null; });
     }
 
     @Override

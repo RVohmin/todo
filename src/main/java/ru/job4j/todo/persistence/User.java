@@ -1,6 +1,6 @@
 package ru.job4j.todo.persistence;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
